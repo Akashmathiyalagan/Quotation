@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotation Generator - CFMA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  <div class="form-box">
+    <h3>Quotation Details</h3>
+    
+    <label>Quotation No</label>
+    <input id="receiptNo" readonly style="background:#f0f0f0; color:#555;">
+
+    <label>Date</label>
+    <input id="date" type="text" oninput="updateUI()">
+
+    <label>Kind Attn (Name)</label>
+    <input id="attn" placeholder="e.g. Mr. Senthil" oninput="updateUI()">
+    
+    <label>Company Name</label>
+    <input id="company" placeholder="e.g. SBM Blue Metals" oninput="updateUI()">
+
+    <label>Location</label>
+    <input id="clientLocation" placeholder="e.g. Tirupur" oninput="updateUI()">
+
+    <label>Subject Line</label>
+    <input id="subjectLine" value="QUOTE FOR SBM SPARES" oninput="updateUI()">
+
+    <h3>Items</h3>
+    <table class="items-input-table">
+      <thead>
+        <tr>
+          <th width="5%">#</th>
+          <th width="45%">Description</th>
+          <th width="15%">Qty</th>
+          <th width="20%">Price</th>
+          <th width="5%"></th>
+        </tr>
+      </thead>
+      <tbody id="inputRows"></tbody>
+    </table>
+    <button class="add-item-btn" onclick="addRow()">+ Add Item</button>
+
+    <div style="display:flex; gap:10px; margin-top:15px;">
+      <div style="flex:1">
+        <label>Packing & Fwd</label>
+        <input id="pf" type="number" value="0" oninput="updateUI()">
+      </div>
+      <div style="flex:1">
+        <label>GST %</label>
+        <input id="gst" type="number" value="18" oninput="updateUI()">
+      </div>
+    </div>
+
+    <button class="primary-btn" onclick="generatePDF()">Download PDF</button>
+  </div>
+
+  <div class="preview-container">
+    <div id="pdf">
+      <div class="pdf-wrapper">
+        
+        <div class="header">
+          <img src="logo.png" class="logo" alt="Logo" onerror="this.style.display='none'"> 
+          
+          <div class="company-info">
+            <h2>CLASSIC FOUNDRY MACHINERIES<br>AND AUTOMATION</h2>
+            <p>
+              2/307 J, Auto Nagar, Kuttaiyur,<br>
+              Karamadai, Coimbatore – 641104<br>
+              GSTIN : 33AAUFC2552M1Z3
+            </p>
+          </div>
+
+          <div class="meta-box">
+            <p><strong>Quote No :</strong> <span id="p_no"></span></p>
+            <p><strong>Date :</strong> <span id="p_date"></span></p>
+          </div>
+        </div>
+
+        <hr class="separator">
+
+        <div class="content-body">
+          <div class="client-info">
+            <strong>To:</strong><br>
+            <span id="p_company" style="font-weight:bold; font-size:14px"></span><br>
+            <span id="p_attn"></span><br>
+            <span id="p_location"></span>
+          </div>
+
+          <div class="subject">SUBJECT : <span id="p_subject"></span></div>
+
+          <table class="quote-table">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Unit Price (₹)</th>
+                <th>Total (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="previewRows"></tbody>
+          </table>
+
+          <table class="summary-table summary-box">
+            <tr>
+              <td>Sub Total</td>
+              <td class="text-right" id="p_subtotal"></td>
+            </tr>
+            <tr>
+              <td>Packing & Forwarding</td>
+              <td class="text-right" id="p_pf"></td>
+            </tr>
+            <tr>
+              <td>GST (<span id="p_gst_lbl"></span>%)</td>
+              <td class="text-right" id="p_gst"></td>
+            </tr>
+            <tr class="grand-total">
+              <td>Grand Total</td>
+              <td class="text-right" id="p_grand"></td>
+            </tr>
+          </table>
+
+          <div class="auth-sign">
+            <p>Thanks & Regards,<br><b>CLASSIC FOUNDRY MACHINERIES</b></p>
+            <img src="signature.png" class="sign-img" alt="Signature" onerror="this.style.display='none'">
+            <p><b>AUTHORISED SIGNATORY</b></p>
+          </div>
+        </div>
+
+        <div class="pdf-footer">
+          <div class="footer-divider"></div>
+          <div class="footer-tagline">MANUFACTURES & SUPPLIERS OF ALL FOUNDRY EQUIPMENTS AND SPARES</div>
+          <div class="footer-web">WEBSITE : www.classicfoundrymachineries.in</div>
+        </div>
+
+      </div> </div> </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
